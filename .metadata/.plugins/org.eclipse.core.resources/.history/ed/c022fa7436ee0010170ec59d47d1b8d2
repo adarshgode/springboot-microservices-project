@@ -1,0 +1,8 @@
+package com.productservice.demo.external;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient
+public interface ProductService {
+
+}

@@ -1,0 +1,5 @@
+package com.productservice.demo.repositiory;
+
+public interface OrderRepo {
+
+}

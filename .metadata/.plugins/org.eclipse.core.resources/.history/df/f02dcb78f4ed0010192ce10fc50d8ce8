@@ -1,0 +1,21 @@
+package com.productservice.demo.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.productservice.demo.entity.Order;
+
+@Service
+public class OrderService {
+	
+	
+public Order placeOrder(Order order) {
+	
+	
+	return order;
+		
+		
+		
+	}
+
+}

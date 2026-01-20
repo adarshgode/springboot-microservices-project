@@ -1,0 +1,7 @@
+package com.orderservice.demo.exception;
+
+public class UserServiceDownException extends Runtime{
+	public UserServiceDownException() {
+		super("User Service Down !");
+	}
+}

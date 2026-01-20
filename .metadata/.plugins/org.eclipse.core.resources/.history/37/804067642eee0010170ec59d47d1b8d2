@@ -1,0 +1,8 @@
+package com.productservice.demo.external;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient(name = "user-service" url="htpp://localhost:8081")
+public interface UserService {
+	
+}

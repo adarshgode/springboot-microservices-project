@@ -1,0 +1,17 @@
+package com.productservice.demo.external;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.productservice.demo.dto.UserDto;
+
+@Component
+@FeignClient(name = "user-service", url="htpp://localhost:8081")
+public interface UserService {
+	
+	@GetMapping("/user/get/{id}")
+	UserDto getUser(@PathVariable Long id);
+	
+}

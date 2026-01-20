@@ -1,0 +1,5 @@
+package com.orderservice.demo.exception;
+
+public class UserServiceDownException {
+
+}

@@ -1,0 +1,24 @@
+# Maven
+**/target/
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Spring config
+**/application.properties
+**/application.yml
+
+# Compiled
+*.class

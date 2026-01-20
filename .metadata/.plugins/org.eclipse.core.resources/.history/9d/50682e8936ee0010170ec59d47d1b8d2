@@ -1,0 +1,13 @@
+package com.productservice.demo.external;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import com.productservice.demo.dto.ProductDto;
+
+@FeignClient
+public interface ProductService {
+	@GetMapping("/product/get/{id}")
+	public ProductDto getProduct(@PathVariable Long id)
+}

@@ -1,0 +1,110 @@
+package com.productservice.demo.service;
+
+import java.time.LocalDate;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.productservice.demo.dto.ProductDto;
+import com.productservice.demo.dto.UserDto;
+import com.productservice.demo.entity.Order;
+import com.productservice.demo.external.UserService;
+import com.productservice.demo.repositiory.OrderRepo;
+
+@Service
+public class OrderService {
+
+	@Autowired
+	private OrderRepo orderRepo;
+	
+	@Autowired
+	private UserService userService;
+
+	public Object placeOrder(Order order) {
+
+		// check user is exist or not == RestTemplate
+		// http://localhost:8081/user/get/1
+
+		UserDto user = userService.getUser(order.getUserId());
+		return user;
+
+//		if (user != null) {
+//			ProductDto product = restTemplate.getForObject("http://localhost:8082/product/get/" + order.getProductId(),
+//					ProductDto.class);
+//			// check product is exist or not
+//
+//			if (product != null) {
+//
+//				// check for product qty
+//
+//				if (order.getOrderQty() <= product.getQuantity()) {
+//					// calculate total amount (consider discount %)
+//
+//					double discountAmount = product.getPrice() * product.getDiscount() / 100;
+//					double totalAmount = product.getPrice() - discountAmount;
+//
+//					order.setTotalAmount(totalAmount * product.getQuantity());
+//					order.setOrderDate(LocalDate.now().toString());
+//
+//					orderRepo.save(order);
+//				} else {
+//					return "Out of stock";
+//				}
+//
+//			} else {
+//				return "product not found";
+//			}
+//
+//		} else {
+//			return "User not found";
+//		}
+//		return order;
+
+	}
+
+//	@Autowired
+//	private RestTemplate restTemplate;
+
+//	public Object placeOrder(Order order) {
+//
+//		// check user is exist or not == RestTemplate
+//		// http://localhost:8081/user/get/1
+//
+//		UserDto user = restTemplate.getForObject("http://localhost:8081/user/get/" + order.getUserId(), UserDto.class);
+//
+//		if (user != null) {
+//			ProductDto product = restTemplate.getForObject("http://localhost:8082/product/get/" + order.getProductId(),
+//					ProductDto.class);
+//			// check product is exist or not
+//
+//			if (product != null) {
+//
+//				// check for product qty
+//
+//				if (order.getOrderQty() <= product.getQuantity()) {
+//					// calculate total amount (consider discount %)
+//
+//					double discountAmount = product.getPrice() * product.getDiscount() / 100;
+//					double totalAmount = product.getPrice() - discountAmount;
+//
+//					order.setTotalAmount(totalAmount * product.getQuantity());
+//					order.setOrderDate(LocalDate.now().toString());
+//			
+//					orderRepo.save(order);
+//				} else {
+//					return "Out of stock";
+//				}
+//
+//			} else {
+//				return "product not found";
+//			}
+//
+//		} else {
+//			return "User not found";
+//		}
+//		return order;
+//
+//	}
+
+}

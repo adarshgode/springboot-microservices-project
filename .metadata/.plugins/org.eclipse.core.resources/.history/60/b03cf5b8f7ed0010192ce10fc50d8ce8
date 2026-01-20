@@ -1,0 +1,33 @@
+package com.productservice.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.productservice.demo.entity.Order;
+import com.productservice.demo.repositiory.OrderRepo;
+
+@Service
+public class OrderService {
+
+	@Autowired
+	private OrderRepo orderRepo;
+
+	public Order placeOrder(Order order) {
+		
+		// check user is exist or not
+		
+		// check product is exist or not
+		
+		
+		// check for product qty
+		
+		// calculate total amount (consider discount %)
+		
+		// pickup current date in yyy-mm-dd 
+
+		return orderRepo.save(order);
+
+	}
+
+}
